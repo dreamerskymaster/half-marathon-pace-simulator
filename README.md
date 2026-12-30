@@ -1,27 +1,34 @@
 # Half Marathon Pace Simulator
+A single-file browser tool for runners to test whether a half marathon pace goal fits a training timeline.
+<!-- demo GIF: add docs/demo.gif here -->
+Live demo: https://dreamerskymaster.github.io/half-marathon-pace-simulator/
 
-[![Live Demo](https://img.shields.io/badge/Live-Demo-06b6d4?style=for-the-badge&logo=google-chrome&logoColor=white)](https://dreamerskymaster.github.io/half-marathon-pace-simulator/)
-[![Launch Video](https://img.shields.io/badge/Launch%20Video-MP4-ff0055?style=for-the-badge&logo=youtube&logoColor=white)](brag-output/brag.mp4)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
-[![Architecture: Zero--Build](https://img.shields.io/badge/Architecture-Zero--Build-10b981?style=for-the-badge)](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps/What_is_JavaScript)
+## What it does
+- Calculates target race pace (13.1094 miles), total pace drop, and required weekly improvement rate in real time.
+- Provides three interactive sliders: weeks until race (5 to 20, default 14), target finish time (110 to 160 min, default 130), and current base pace (9:00 to 12:30 per mile, default 11:15).
+- Flags weekly progression rates with three risk levels: safe (`<= 5.0 sec/wk`), aggressive (`5.1 to 8.0 sec/wk`), and high injury risk (`> 8.0 sec/wk`).
+- Plots a linear week-by-week pace trajectory with `MM:SS /mi` axis labels and hover tooltips showing exact seconds.
+- Includes three preset buttons: Target 2:10 (14 wks), Conservative (18 wks, 2:15), and Sub-2:00 Push (8 wks, 2:00).
 
-An interactive, single-file physiological training visualizer that models weekly pace progression against safe tendon and aerobic adaptation thresholds. Built with Vanilla JS, Tailwind CSS, and Chart.js with zero build tooling or Node.js runtime required.
+## How it works
+- **Stack**: Vanilla HTML/CSS/JavaScript with Tailwind CSS CDN, Chart.js CDN, and Google Fonts (Inter). Zero build tooling or Node.js required.
+- `index.html`: Contains the layout, slider controls, KPI cards, physiological threshold logic, and Chart.js setup in a single file.
+- `calculateSimulation()`: Computes target pace `(minutes * 60) / 13.1094`, linear weekly trajectory, and risk badge state.
+- `LICENSE`: MIT license file.
 
-![Half Marathon Pace Simulator Demo](docs/demo.gif)
+## Run it locally
+Open the live demo at https://dreamerskymaster.github.io/half-marathon-pace-simulator/ or open `index.html` directly in any browser:
+```bash
+git clone https://github.com/dreamerskymaster/half-marathon-pace-simulator.git
+cd half-marathon-pace-simulator
+open index.html
+```
+On Windows, double-click `index.html` or run `start index.html`.
 
----
+## Project context
+Interactive visualization using a fictionalized amateur runner scenario created for public sharing.
 
-## 🏃 Scenario Context
-
-- **Runner Profile**: Fictional amateur runner training for a half marathon (13.1094 miles).
-- **Current Long-Run Baseline**: `11:15 /mile` (675 seconds/mile).
-- **Target Goal**: `2:10:00` finish time (~`09:55 /mile` / 595.4 seconds/mile).
-- **Training Schedule**: 14 weeks, running 3 days per week.
-- **Objective**: Visualize whether the weekly required pace improvement is achievable without exceeding safe physiological thresholds for musculoskeletal adaptation.
-
----
-
-## 📊 Feasibility & Physiological Logic
+## Feasibility & Physiological Logic
 
 The dashboard computes progression dynamics in real-time as input parameters change:
 
@@ -38,42 +45,7 @@ The dashboard computes progression dynamics in real-time as input parameters cha
 
 ---
 
-## 🛠️ Key Features
+## License
+MIT License. See [LICENSE](LICENSE).
 
-- **Interactive Controls (Sliders)**:
-  - **Weeks Until Race**: 5 to 20 weeks (Default: 14).
-  - **Target Finish Time**: 110 to 160 minutes (Default: 130 min / 2:10:00).
-  - **Current Base Pace**: 540s to 750s (Default: 675s / 11:15 min/mi).
-- **Dynamic KPI Summary Cards**: Real-time updates for Target Race Pace, Baseline Pace, Total Delta Required, Weekly Pace Drop Rate, and Color-Coded Risk Assessment badge.
-- **Interactive Chart.js Visualization**:
-  - Linear progression trajectory from starting pace down to goal pace.
-  - Custom Y-axis tick formatter translating seconds back into human-readable `MM:SS /mi`.
-  - Detailed hover tooltips showing both pace and exact seconds.
-- **Preset Quick-Selects**: One-click switching between Default (14 Wks / 2:10), Conservative Build (18 Wks / 2:15), and Aggressive Push (8 Wks / 2:00).
-- **Zero-Build & Lightweight**: Pure HTML, CSS, and JS. Open directly in any modern browser without installing dependencies or running a server.
-
----
-
-## 🚀 Getting Started
-
-### Option 1: Live Demo
-Open the live dashboard directly: [https://dreamerskymaster.github.io/half-marathon-pace-simulator/](https://dreamerskymaster.github.io/half-marathon-pace-simulator/)
-
-### Option 2: Local Usage
-Clone the repository and open `index.html` in your browser:
-```bash
-git clone https://github.com/dreamerskymaster/half-marathon-pace-simulator.git
-cd half-marathon-pace-simulator
-open index.html
-```
-
----
-
-## 📝 Submission & Portfolio Note
-
-> *Note: The data and scenario modeled in this interactive visualization have been modified and fictionalized for public sharing purposes, as recommended by the project guidelines.*
-
----
-
-## 📄 License
-This project is licensed under the [MIT License](LICENSE).
+Built by [Ajith Srikanth](https://manufx.vercel.app) · [GitHub](https://github.com/dreamerskymaster)
